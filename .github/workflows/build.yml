@@ -13,21 +13,19 @@ jobs:
     - name: Checkout Repository
       uses: actions/checkout@v4
 
-    - name: Setup MSBuild
-      uses: microsoft/setup-msbuild@v2
-
-    - name: Add MSVC to PATH
+    - name: Setup MSVC
       uses: ilammy/msvc-dev-cmd@v1
       with:
         arch: x64
 
-    - name: Install vcpkg dependencies
-      run: vcpkg install nlohmann-json:x64-windows
+    - name: Download nlohmann-json header
+      run: |
+        Invoke-WebRequest -Uri "https://github.com/nlohmann/json/releases/download/v3.11.3/json.hpp" -OutFile "json.hpp"
 
     - name: Compile C++ Code
       shell: cmd
       run: |
-        cl /std:c++17 /O2 /MT /EHsc main.cpp /I"$env:VCPKG_INSTALLATION_ROOT\installed\x64-windows\include" /link /LIBPATH:"$env:VCPKG_INSTALLATION_ROOT\installed\x64-windows\lib" winhttp.lib iphlpapi.lib ws2_32.lib crypt32.lib shell32.lib ole32.lib
+        cl /std:c++17 /O2 /MT /EHsc main.cpp /I. /link winhttp.lib iphlpapi.lib ws2_32.lib crypt32.lib shell32.lib ole32.lib
 
     - name: Upload Artifact
       uses: actions/upload-artifact@v4
