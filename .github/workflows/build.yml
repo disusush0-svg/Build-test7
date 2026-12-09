@@ -20,7 +20,8 @@ jobs:
 
     - name: Download nlohmann-json header
       run: |
-        Invoke-WebRequest -Uri "https://github.com/nlohmann/json/releases/download/v3.11.3/json.hpp" -OutFile "json.hpp"
+        New-Item -ItemType Directory -Force -Path "nlohmann" | Out-Null
+        Invoke-WebRequest -Uri "https://github.com/nlohmann/json/releases/download/v3.11.3/json.hpp" -OutFile "nlohmann/json.hpp"
 
     - name: Compile C++ Code
       shell: cmd
