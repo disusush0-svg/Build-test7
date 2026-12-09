@@ -21,7 +21,7 @@ jobs:
 
     - name: Compile C++ Code
       run: |
-        cl /O2 /MT /EHsc main.cpp /I"$env:VCPKG_INSTALLATION_ROOT\installed\x64-windows\include" /link /LIBPATH:"$env:VCPKG_INSTALLATION_ROOT\installed\x64-windows\lib" winhttp.lib iphlpapi.lib ws2_32.lib crypt32.lib shell32.lib ole32.lib
+        cl /std:c++17 /O2 /MT /EHsc main.cpp /I"$env:VCPKG_INSTALLATION_ROOT\installed\x64-windows\include" /link /LIBPATH:"$env:VCPKG_INSTALLATION_ROOT\installed\x64-windows\lib" winhttp.lib iphlpapi.lib ws2_32.lib crypt32.lib shell32.lib ole32.lib
 
     - name: Upload Artifact
       uses: actions/upload-artifact@v4
