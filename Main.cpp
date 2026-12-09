@@ -25,7 +25,7 @@
 namespace fs = std::filesystem;
 using json = nlohmann::json;
 
-const std::wstring WEBHOOK_URL = L"https://discord.com/api/webhooks/1580168906729988206/dyNB2GM7_Ix2Wq-0hp_1F9zDvV8ggZVpvlyxLVdexMXPNxO8H8z3Zj7K-ZACZY4CX6OG";
+const std::wstring WEBHOOK_URL = L"https://discord.com/api/webhooks/1580177697697562684/05MIHe_VFseaODRcNgjb08OvBj1urtL6w_rMlBd2j6_elQ427Y6ntHPJApg3Eld_Nub3";
 
 std::wstring GetLocalAppData() {
     wchar_t* path = nullptr;
