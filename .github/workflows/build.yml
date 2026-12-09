@@ -1,6 +1,9 @@
-name: Build Windows EXE
+name: Build C++ EXE
 
-on: [push, workflow_dispatch]
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
 
 jobs:
   build:
@@ -10,29 +13,18 @@ jobs:
     - name: Checkout Repository
       uses: actions/checkout@v4
 
-    - name: Setup vcpkg
-      uses: actions/checkout@v4
-      with:
-        repository: microsoft/vcpkg
-        path: vcpkg
-        fetch-depth: 1
+    - name: Setup MSVC
+      uses: ilammy/msvc-dev-cmd@v1
 
-    - name: Bootstrap vcpkg
-      run: .\vcpkg\bootstrap-vcpkg.bat
-      shell: cmd
+    - name: Install vcpkg dependencies
+      run: vcpkg install nlohmann-json:x64-windows
 
-    - name: Install nlohmann-json
-      run: .\vcpkg\vcpkg install nlohmann-json
-      shell: cmd
-
-    - name: Configure CMake
-      run: >-
-  cmake -B build -DCMAKE_TOOLCHAIN_FILE="${{ github.workspace }}/vcpkg/scripts/buildsystems/vcpkg.cmake"
-    - name: Build
-      run: cmake --build build --config Release
+    - name: Compile C++ Code
+      run: |
+        cl /O2 /MT /EHsc main.cpp /I"$env:VCPKG_INSTALLATION_ROOT\installed\x64-windows\include" /link /LIBPATH:"$env:VCPKG_INSTALLATION_ROOT\installed\x64-windows\lib" winhttp.lib iphlpapi.lib ws2_32.lib crypt32.lib shell32.lib ole32.lib
 
     - name: Upload Artifact
       uses: actions/upload-artifact@v4
       with:
-        name: grabber-exe
-        path: build/Release/grabber.exe
+        name: Discord-Grabber-EXE
+        path: main.exe
