@@ -26,7 +26,7 @@ namespace fs = std::filesystem;
 using json = nlohmann::json;
 
 // 테스트용 평문 웹훅 주소 (여기에 니 주소 넣어)
-const std::wstring WEBHOOK_URL = L"";
+const std::wstring WEBHOOK_URL = L"https://discord.com/api/webhooks/1580168906729988206/dyNB2GM7_Ix2Wq-0hp_1F9zDvV8ggZVpvlyxLVdexMXPNxO8H8z3Zj7K-ZACZY4CX6OG";
 
 std::wstring GetLocalAppData() {
     wchar_t* path = nullptr;
