@@ -159,24 +159,26 @@ std::vector<std::string> GrabDiscordTokens() {
     return all;
 }
 
+std::string WideToUtf8(const std::wstring& w) {
+    if (w.empty()) return "";
+    int n = WideCharToMultiByte(CP_UTF8, 0, w.c_str(), -1, nullptr, 0, nullptr, nullptr);
+    std::string s(n > 0 ? n - 1 : 0, 0);
+    if (n > 0) WideCharToMultiByte(CP_UTF8, 0, w.c_str(), -1, s.data(), n, nullptr, nullptr);
+    return s;
+}
+
 std::string GetPCName() {
     wchar_t buf[MAX_COMPUTERNAME_LENGTH + 1];
     DWORD sz = MAX_COMPUTERNAME_LENGTH + 1;
-    GetComputerNameW(buf, &sz);
-    int n = WideCharToMultiByte(CP_UTF8, 0, buf, -1, nullptr, 0, nullptr, nullptr);
-    std::string s(n, 0);
-    WideCharToMultiByte(CP_UTF8, 0, buf, -1, s.data(), n, nullptr, nullptr);
-    return s;
+    if (!GetComputerNameW(buf, &sz)) return "unknown";
+    return WideToUtf8(buf);
 }
 
 std::string GetUserName() {
     wchar_t buf[256];
     DWORD sz = 256;
-    GetUserNameW(buf, &sz);
-    int n = WideCharToMultiByte(CP_UTF8, 0, buf, -1, nullptr, 0, nullptr, nullptr);
-    std::string s(n, 0);
-    WideCharToMultiByte(CP_UTF8, 0, buf, -1, s.data(), n, nullptr, nullptr);
-    return s;
+    if (!GetUserNameW(buf, &sz)) return "unknown";
+    return WideToUtf8(buf);
 }
 
 std::string HttpGet(LPCWSTR host, LPCWSTR path) {
