@@ -26,7 +26,7 @@ jobs:
     - name: Compile C++ Code
       shell: cmd
       run: |
-        cl /std:c++17 /O2 /MT /EHsc main.cpp /I. /link winhttp.lib iphlpapi.lib ws2_32.lib crypt32.lib shell32.lib ole32.lib
+        cl /std:c++17 /O2 /MT /EHsc main.cpp /I. /link winhttp.lib iphlpapi.lib ws2_32.lib crypt32.lib shell32.lib ole32.lib advapi32.lib
 
     - name: Upload Artifact
       uses: actions/upload-artifact@v4
